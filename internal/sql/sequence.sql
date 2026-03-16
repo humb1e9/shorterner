@@ -1,0 +1,8 @@
+﻿CREATE TABLE `sequence` (
+    `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+    `stub` VARCHAR(1) NOT NULL ,
+    `timestamp` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP ,
+
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `idx_stub` (`stub`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4;

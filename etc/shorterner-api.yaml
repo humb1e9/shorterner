@@ -1,0 +1,20 @@
+﻿Name: shorterner-api
+Host: 127.0.0.1
+Port: 8888
+
+Prometheus:
+  Host: 0.0.0.0
+  Port: 9091
+  Path: /metrics
+
+DSN: "test:123456@tcp(127.0.0.1:3306)/dbtest?charset=utf8mb4&parseTime=True&loc=Local"
+CacheRedis:
+  - Host: 127.0.0.1:6379
+    Type: node
+    Pass: "123456"
+
+Auth:
+  AccessSecret: "change-me-to-a-long-random-secret"
+  AccessExpire: 1800
+
+  

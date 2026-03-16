@@ -1,0 +1,23 @@
+:root {
+  --text: rgba(248, 250, 252, 0.92);
+  --panel: rgba(18, 24, 45, 0.78);
+  --hairline: rgba(148, 163, 184, 0.25);
+  --accent: #38bdf8;
+  --accent2: #a78bfa;
+  --accent3: #22c55e;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+}
+
+a { color: inherit; }
+
+::selection { background: color-mix(in oklab, var(--accent) 60%, transparent); }
+

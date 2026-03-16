@@ -1,0 +1,113 @@
+syntax = "v1"
+
+type ConvertRequest {
+	LongUrl string `json:"longurl" validate:"required,url"`
+}
+
+type ConvertResponse {
+	ShortUrl string `json:"shorturl"`
+}
+
+type ShowUrlRequest {
+	ShortUrl string `path:"shorturl"`
+}
+
+type ShowUrlResponse {
+	LongUrl string `json:"longurl"`
+}
+
+type ShortUrlRedirectRequest {
+	ShortUrl string `path:"shorturl" validate:"required"`
+}
+
+type RegisterRequest {
+	Username string `json:"username"`
+	Password string `json:"password"`
+	Email    string `json:"email"`
+}
+
+type RegisterResponse {
+	UserId   int64  `json:"user_id"`
+	Username string `json:"username"`
+	Message  string `json:"message"`
+}
+
+type LoginRequest {
+	Username string `json:"username"`
+	Password string `json:"password"`
+}
+
+type LoginResponse {
+	UserId  int64  `json:"user_id"`
+	Token   string `json:"token"`
+	Message string `json:"message"`
+}
+
+type UserInfoResponse {
+	Created_At string `json:"created_at"`
+	Username   string `json:"username"`
+	Email      string `json:"email"`
+	Message    string `json:"message"`
+}
+
+type UserUrlResponse {
+	Urlmap map[string]string `json:"urlmap"`
+}
+
+type UpdateUserRequest {
+	Username string `json:"username,optional"`
+	Email    string `json:"email,optional"`
+	Password string `json:"password,optional"`
+}
+
+type UpdateUserResponse {
+	Success bool   `json:"success"`
+	Message string `json:"message"`
+}
+
+type LogoutResponse {
+	UserId   int64  `json:"user_id"`
+	Username string `json:"username"`
+	Success  bool   `json:"success"`
+	Message  string `json:"message"`
+}
+
+service shorterner-api {
+	@handler ShowUrlHandler
+	get /showurl/:shorturl (ShowUrlRequest) returns (ShowUrlResponse)
+
+	@handler ShortUrlRedirectHandler
+	get /:shorturl (ShortUrlRedirectRequest)
+
+	@handler LoginHandler
+	post /login (LoginRequest) returns (LoginResponse)
+
+	@handler RegisterHandler
+	post /register (RegisterRequest) returns (RegisterResponse)
+}
+
+@server (
+	jwt:        Auth
+	group:      user
+	middleware: CheckBlackToken
+)
+service shorterner-api {
+	// 获取用户信息
+	@handler UserInfo
+	get /user/info returns (UserInfoResponse)
+
+	@handler LogOut
+	get /logout returns (LogoutResponse)
+
+	// 获取用户url
+	@handler UserUrl
+	get /user/url returns (UserUrlResponse)
+
+	// 更新用户信息
+	@handler UpdateUser
+	post /user/update (UpdateUserRequest) returns (UpdateUserResponse)
+
+	@handler ConvertHandler
+	post /convert (ConvertRequest) returns (ConvertResponse)
+}
+
